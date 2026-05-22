@@ -1,0 +1,399 @@
+Action-ActionPlan
+
+Action-Assignment
+
+ActionPlan-Action
+
+ActionPlan-Variant
+
+After Version
+
+Approval-CCB
+
+Approval-FRS
+
+Audit Program
+
+Affected shops
+
+Assignment-Action
+
+Bench-ECU
+
+Bench-Part
+
+blocks
+
+BuildPhase-Milestone
+
+CCB
+
+CCB Delivered-FRS
+
+CCB Fail
+
+CCB Pass
+
+CCB Planned-FRS
+
+CCB to be Tested
+
+CCB to Specification
+
+CCB-Approval
+
+CCB-ECU
+
+CES
+
+Change-Impacted
+
+checklist of
+
+clones
+
+Component specification
+
+Component-TestCase
+
+countermeasure-issue
+
+Cross-checking
+
+CVIS-IPQS
+
+DA
+
+DCR
+
+Deliverable
+
+Deliverable - Work Package
+
+Deliverable Group - Deliverable
+
+Deliverable-ECU
+
+Deliverable-FRS
+
+Deliverable-SubDeliverable
+
+deliverable-gateway
+
+deliverable-requirement
+
+Deviation
+
+DMS
+
+Document-Resource
+
+DVP-IMS
+
+DVP-MVT
+
+DVPR
+
+E C U F R S Management
+
+E C U part of BOM
+
+E C U-Bench
+
+E C U-CCB
+
+E C U-Deliverable
+
+E C U-IMS
+
+E E A
+
+E E D - External Must-Fix Bugs
+
+E E D - External Should-Fix Bugs (Required by %)
+
+E E D - Internal Must-Fix Bugs
+
+E E D - Internal Should-Fix Bugs (Required by %)
+
+E E D - Other Bugs
+
+E E I V Change Content-FRS
+
+E E Q must fix
+
+earliest end is start of
+
+Effect Vehicle
+
+Epic
+
+External Audit
+
+External Audit plan
+
+Findings
+
+FIP
+
+Flying Doctor
+
+Flying Doctor Request
+
+FRS
+
+FRS branch-FRS
+
+FRS Deviation
+
+FRS Incident
+
+FRS Monitoring
+
+FRS Must Fix
+
+FRS Target
+
+FRS version
+
+FRS-Approval
+
+FRS-CCB Delivered
+
+FRS-CCB Planned
+
+FRS-Deliverable
+
+FRS-EEIV Change Content
+
+FRS-EEQ
+
+FRS-FRS branch
+
+FRS is parent of TPV
+
+FROM
+
+From
+
+Function DVP
+
+Function FMEA
+
+FUSA design WP
+
+gateway-deliverable
+
+GTSC
+
+GTSC-TSB
+
+has
+
+has Bench Registration
+
+has checklist
+
+has driving record
+
+has Implementation
+
+has incident
+
+has Order Part Ticket
+
+has repair
+
+has request
+
+has scrap
+
+has shipping
+
+has to be done after
+
+has to be done before
+
+has to be finished together with
+
+has to be started together with
+
+High Aging - Deviation
+
+IMS
+
+IMS - Deviation
+
+IMS - Subjective
+
+IMS Deviation
+
+IMS-DVP
+
+IMS-ECU
+
+Internal Audit plan
+
+is Bench Registration of
+
+is blocked by
+
+is blocked by checklist of
+
+is child of
+
+is cloned by
+
+is component specification of
+
+is duplicated by
+
+is driving record of
+
+is EEA of
+
+is function DVP of
+
+is function FMEA of
+
+is FUSA design WP of
+
+is incident of
+
+is Lesson Learn of
+
+is Order Part Ticket of
+
+is parent of
+
+is repair of
+
+is request of
+
+is scrap of
+
+is shipping of
+
+is system requirement of
+
+is system schematic of
+
+is used by
+
+Issue
+
+Issue Confirmed
+
+issue-countermeasure
+
+issue-requirement
+
+Link PHC <-> IMS
+
+LLM
+
+Maket-Variant
+
+Milestone-BuildPhase
+
+Milestone-Variant
+
+MVT-DVP
+
+Out of Scope
+
+Parts
+
+Planning-Trip
+
+Previous Version
+
+ProblemExplaintation
+
+Program
+
+Program-Document
+
+Raised on FRS
+
+relates to
+
+Requirement
+
+requirement-deliverable
+
+requirement-issue
+
+Requirement-Deviations
+
+Requirement-DVPs
+
+Requirement-Issues
+
+Setup Test Environment
+
+Shop
+
+Solved on FRS
+
+Specification to CCB
+
+split from
+
+split to
+
+start is earliest end of
+
+Subjective - IMS
+
+SubDeliverable-Deliverable
+
+System baseline
+
+System changes included
+
+System requirement
+
+System schematic
+
+T&V Onsite Engineer
+
+Test item-Test Plan
+
+Test Items
+
+Test Plan
+
+Test Plan-Test item
+
+Test Reports
+
+TO
+
+TPV is child of FRS
+
+Trip-Planning
+
+TSB-GTSC
+
+use
+
+Validation Tests
+
+Variant-ActionPlan
+
+Variant-Maket
+
+Variant-milestone
+
+VBM
+
+Vehicle
+
+Vehicle Effect
+
+VFM
+
+VQV Test Plan - VQV Test Item
+
+VQI

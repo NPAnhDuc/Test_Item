@@ -1,0 +1,13 @@
+None
+ADAS
+BIW
+Chassis
+Door Closure
+Electric and Electronics
+Emotor
+Exterior
+Interior
+Powertrain
+Battery Pack
+Seat and Restraints
+ESS

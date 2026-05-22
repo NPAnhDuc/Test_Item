@@ -1,0 +1,287 @@
+Dưới đây là danh sách các dự án (chỉ bao gồm tên) được trích xuất từ dữ liệu của bạn:
+
+Dự án gần đây (Recent Projects)
+IMS VF8 (VF8)
+
+Changes Control Board (CCB)
+
+FRS Management (VFM)
+
+IMS Limo RHD (LIMORHD)
+
+IMS VF WILD (WILD)
+
+Tất cả dự án (All Projects)
+ADAS L2+ Parking (ALP)
+
+ADAS L2+ Parking ESP (AVPE)
+
+ADAS Module (ADASM)
+
+ADAS Project Template (APT)
+
+ADAS Robotaxi POC (AROP)
+
+ADAS TnV (ADTV)
+
+AFS STP (STP)
+
+Approval Management (AM)
+
+Attivo (ATV)
+
+BAT_Cell1.8_B3 (BCB3)
+
+BAT_DC2DC_ESC (BDC2E)
+
+BAT_ESC_LFP_1.5KWH (BL15K)
+
+BAT_LFP_12V (BL12V)
+
+BAT_LFP_3.5 (BL35)
+
+BAT_LFP_D1 (BLD1)
+
+BAT_LFP_GOLF CART (BLGC)
+
+BAT_LFP_KLN (BLK)
+
+BAT_LFP_MGREEN LC (BLMGL)
+
+BAT_LFP_MINIVAN LC (BLMVL)
+
+BAT_LFP_VF2 (BSVF2)
+
+BAT_LFP_VF3 (BLVF3)
+
+BAT_LFP_VF3LC (BLVF3LC)
+
+BAT_LFP_VF6 (BSVF6)
+
+BAT_LFP_VF6ROW (BLVF6ROW)
+
+BAT_LFP_VF7Base (BLVF7BASE)
+
+BAT_PLG_VF7 (BPV7)
+
+BAT_SDI_B2 (BSB2)
+
+BAT_SDI_VF8 (BSVF8)
+
+BAT_SDI_VF9 (BSVF9)
+
+Battery Pack Plan (BPP)
+
+BI Guideline (BDM)
+
+CAE Operation Management (CAE)
+
+CCB BPI (CCBP)
+
+CEL_GEN 1.6 (CG16)
+
+CEL_GEN 1.8 (CG18)
+
+CEL_GEN 5.0 (CG50)
+
+CEL_GEN 5.1 (CG51)
+
+Changes Control Board (CCB)
+
+Combi 5m5 Plan (C5M5P)
+
+Component management (COM)
+
+CTF Document Management (CDM)
+
+CVIS - IPQS HT (PQSHT)
+
+CVIS - IPQS India (PQSIN)
+
+CVIS - IPQS Indo (PQSID)
+
+CVIS - IPQS​ (PQS)
+
+Drift_Max Plan (DRMP)
+
+EBUS_12M Coach Plan (EB12MCP)
+
+EBUS_12M Plan (E12MP) (E12MP)
+
+EBUS_6M Plan (EB6MP)
+
+EBUS_8M Plan (E8MP)
+
+EE - Refresh (EER)
+
+EE Integration (EEI)
+
+EE TnV Task Control System (ETTCS)
+
+EED Budget Approval Management (EBAM)
+
+EED Budget Management (EEDBM)
+
+EED CLEAR STOCK (EEDCS)
+
+EED Operations Manager (EEDOM)
+
+EED VF5 eCockpit (EEDVF5)
+
+EED-CC (EEDCC)
+
+EED-CSD (CSD)
+
+EEQ Master Test (EMT)
+
+EMI EDS Hardware Task Management (EHTM)
+
+EMI Testing Management (ETM)
+
+EMI-CC (EMICC)
+
+Engineering Inspection (VFEI)
+
+Equipment of QCD (EQCD)
+
+Escooter Master Plan (ESMP)
+
+Escooter Request Management (ESRM)
+
+ESS CONTAINER 3.7MWh (ECM)
+
+ESS CONTAINER 5MWh (ECM5M)
+
+ESS LIQUID COOLED TOWER 261KWh (ELCTK)
+
+ESS OUTDOOR SINGLE TOWER 138KWh (EOST138K)
+
+ESS_LFP_CONTAINER 20FT (ELC)
+
+ESS_LFP_INDOOR (ELIN)
+
+ESS_LFP_OUTDOOR (ELOD)
+
+ESS_POWER_WALL (EPW)
+
+EVO 200_BCO (EVB)
+
+EVOx (EVOX)
+
+Explorer (ESEX)
+
+Flying Doctor Request (FDR)
+
+FRS Management (VFM)
+
+GTAD Assignment (GA)
+
+Herio Green New Platform Plan (HGNPP)
+
+IMS A-car (ACAR)
+
+IMS Automated shuttle (AS)
+
+IMS Charger ECSA11K (EC11K)
+
+IMS Charger ECSA11K Mockup (EC11KM)
+
+IMS Charger ECSD30K (EC30K)
+
+IMS Charger ECSD30K Mockup (EC30KM)
+
+IMS Charger ECSD60K (EC60K)
+
+IMS Charger ECSD60K Mockup (EC60KM)
+
+IMS Charger ESS 1.2KW2 (ES12KW2)
+
+IMS Charger ESS 1.2KW4 (ES12KW4)
+
+IMS E-Bike (EBIKE)
+
+IMS E-BUS 10M (EB10M)
+
+IMS E-BUS 12M (EB12M)
+
+IMS E-BUS 12M Coach Bus (EB12MCB)
+
+IMS E-BUS 12M NP (EB12MNP)
+
+IMS E-Bus 6M (EB6M)
+
+IMS E-Bus 8M (EB8M)
+
+IMS E-BUS 8M NP (EB8MNP)
+
+IMS E-scooter A1 (ESA1)
+
+IMS E-scooter A2 (ESA2)
+
+IMS E-scooter Evo Max GF (ESEMGF)
+
+IMS E-scooter HS 2026 (ESHS2026)
+
+IMS E-scooter V5 A2 (ESV5A2)
+
+IMS E-scooter V5 Cargo (ESV5C)
+
+IMS E-scooter V5 City (ESV5CITY)
+
+IMS E-scooter V5 Lite (ESV5L)
+
+IMS E-scooter V7 Sport (ESV7S)
+
+IMS E-scooter V9 City (ESV9C)
+
+IMS E-scooter V9 Sport (ESV9S)
+
+IMS E-Scooter VK City (ESVKC)
+
+IMS E-Scooter VK Sport (ESVKS)
+
+IMS Escooter AZU (IEA)
+
+IMS Escooter DG1 (IEDG1)
+
+IMS Escooter DG2 (IEDG2)
+
+IMS Escooter Drift _Max (IEDM)
+
+IMS Escooter EliteF_Bco (IEE)
+
+IMS Escooter EliteFnM (EFM)
+
+IMS Escooter Evo like_Bco (IEL)
+
+IMS Escooter EVO_Grand (IEG)
+
+IMS Escooter EVO_GRAND LITE (IEEL)
+
+IMS Escooter EVO_Max (IEM)
+
+IMS Escooter FELIZ II (IEFII)
+
+IMS Escooter FELIZ MAX (IEFM)
+
+IMS Escooter Feliz Neo Lite_2025 (IEFNL)
+
+IMS Escooter FELIZ_Neo (IEFN)
+
+IMS Escooter FelizS_Bco (IEF)
+
+IMS Escooter Fido 2 (FIDO2)
+
+IMS Escooter FLAZZ (IEFL)
+
+IMS Escooter Flazz Max (IESFM)
+
+IMS Escooter Kinet (IEKI)
+
+IMS Escooter KlaraS_BCO (IEK)
+
+IMS Escooter Kyo (IESK)
+
+IMS Escooter New_Motio (IEN)
+
+IMS Escooter RIDO (IER)

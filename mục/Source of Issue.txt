@@ -1,0 +1,97 @@
+None
+
+VCA
+
+AFS
+
+CTF
+
+Vehicle T&V
+
+Vehicle T&V - Proving Ground
+
+Component T&V
+
+Battery testing center
+
+Cyber-Security
+
+FUSA
+
+ADAS
+
+EE Commissioning
+
+EE Integration Validation
+
+EE Vehicle T&V - FIP
+
+EE System T&V - Infotainment
+
+EE System T&V - Body
+
+EE System T&V - FOTA
+
+EE System T&V - PWT
+
+EE System T&V - CHS
+
+EE System T&V - Dynamics
+
+EE System T&V - Charging
+
+EE System T&V - Network
+
+EE System T&V - Automation
+
+EE System T&V - In-Region
+
+EE T&V - FUSA Integration
+
+EE T&V - FUSA Safety Goal
+
+EE T&V - Cyber Security
+
+ADAS Integration Validation
+
+ADAS T&V - Features
+
+ADAS T&V - Open Road
+
+ADAS T&V - ADAS Attributes
+
+ADAS T&V - Pre-homologation
+
+ADAS T&V - Pre-NCAP
+
+EE System T&V - Diagnostics
+
+EE System T&V - Flashing
+
+EE System T&V - HV Safety
+
+EE System T&V - Fault Injections
+
+EE Vehicle T&V - FVT
+
+EE Vehicle T&V - EE Attributes
+
+EE Vehicle T&V - Pre-Homologation
+
+Others …( EXTERNAL AGENCIES -IDIADA, ARAI)
+
+Craftmanship (PQ and GD & T)
+
+CAE
+
+Vehicle T&V Pre-Homologation
+
+Safety
+
+Safety Pre-Homologation
+
+Attributes
+
+Layer 2 T&V - Escooter
+
+Crash Lab Test

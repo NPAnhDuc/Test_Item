@@ -1,0 +1,28 @@
+ProjectRequired
+Issue TypeRequired
+Summary
+Description
+Issue category
+Severity
+Occurrence DateRequired
+Detail
+Phase
+Module GroupRequired
+Source of Issue
+Market
+Incident FRS
+Work Area
+Attachment
+Part name/Feature name
+Part Number
+VIN/EUN/Body no
+Attribute Group
+Variant
+Battery Type
+PDU
+None
+Master Test Item
+None
+Linked Issues
+Issue
+SME Group
