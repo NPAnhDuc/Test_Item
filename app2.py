@@ -4,7 +4,11 @@ import google.generativeai as genai
 import json
 import os
 import requests
+import re
+import io
 from requests.auth import HTTPBasicAuth
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 from datetime import datetime
 from dotenv import load_dotenv
 
@@ -58,6 +62,168 @@ JIRA_HEADERS = {
     "Content-Type": "application/json",
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
+
+# ====================== SETUP SESSION VỚI RETRY ======================
+def create_jira_session():
+    session = requests.Session()
+    retries = Retry(total=5, backoff_factor=1, status_forcelist=[500, 502, 503, 504], raise_on_status=False)
+    adapter = HTTPAdapter(max_retries=retries)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    session.headers.update(JIRA_HEADERS)
+    return session
+
+jira_session = create_jira_session()
+
+# ====================== PATH CONFIG ======================
+TEMPLATE_PATH = r"D:\Vinfast\create_testitem\Test_Data_Structure_V3.xlsx"
+TRAIN_DATA_PATH = r"D:\Vinfast\create_testitem\Data_train.xlsx"
+MUC_TXT_PATH = r"D:\Vinfast\create_testitem\test\muc.txt"
+
+# ====================== HÀM HỖ TRỢ (Từ testitem.py) ======================
+def parse_muc_config(file_path):
+    """Đọc file muc.txt và chuyển thành dictionary các options."""
+    config = {}
+    if not os.path.exists(file_path): return config
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        matches = re.findall(r'([^=\n]+)\s*=\s*"(.*?)"', content, re.DOTALL)
+        for key, value in matches:
+            key = key.strip()
+            lines = [l.strip() for l in value.split('\n') if l.strip()]
+            if not lines: config[key] = ""
+            elif len(lines) == 1 and "Date" not in lines[0]: config[key] = lines[0]
+            elif "Date" in lines[0]: config[key] = "DATE_TYPE"
+            else: config[key] = lines
+        return config
+    except Exception as e:
+        st.error(f"Lỗi đọc file muc.txt: {e}")
+        return {}
+
+MUC_CONFIG = parse_muc_config(MUC_TXT_PATH)
+
+def get_template_headers():
+    """Lấy danh sách các cột từ file template Excel."""
+    default_headers = [
+        "Project", "Test Item", "Description", "PIC", "Label", "MasterTest", "Department", 
+        "Category", "Domain", "Original FIP", "Total TCs", "Apply Test", 
+        "Current FIP", "Other Ref"
+    ]
+    if os.path.exists(TEMPLATE_PATH):
+        try:
+            df_temp = pd.read_excel(TEMPLATE_PATH, nrows=0)
+            if not df_temp.columns.empty:
+                return list(df_temp.columns)
+        except Exception as e:
+            st.warning(f"⚠️ Không thể đọc header từ template: {e}. Sử dụng cột mặc định.")
+    return default_headers
+
+def extract_issue_keys(input_str: str) -> list:
+    return list(dict.fromkeys(re.findall(r'([A-Z][A-Z0-9]+-[0-9]+)', input_str)))
+
+def fetch_single_jira_issue(issue_key: str):
+    url = f"{JIRA_URL}/rest/api/2/issue/{issue_key}"
+    resp = jira_session.get(url, verify=False, timeout=30)
+    if resp.status_code == 200: return resp.json()
+    elif resp.status_code == 404: raise Exception(f"❌ Không tìm thấy Issue: {issue_key}")
+    raise Exception(f"❌ Lỗi Jira API {resp.status_code}: {resp.text[:200]}")
+
+def get_jira_field_metadata():
+    try:
+        resp = jira_session.get(f"{JIRA_URL}/rest/api/2/field", verify=False, timeout=20)
+        if resp.status_code == 200:
+            return {f["name"].lower(): {"id": f["id"], "type": f.get("schema", {}).get("type", "string")} for f in resp.json()}
+    except: pass
+    return {}
+
+def get_jira_all_fields():
+    try:
+        resp = jira_session.get(f"{JIRA_URL}/rest/api/2/field", verify=False, timeout=20)
+        if resp.status_code == 200:
+            return [{"id": f["id"], "name": f["name"]} for f in resp.json()]
+    except: pass
+    return []
+
+def build_jira_payload(manual_data: dict, field_meta: dict):
+    fields_payload = {}
+    system_map = {
+        "summary": "summary", "test item": "summary", "description": "description", 
+        "priority": "priority", "labels": "labels", "assignee": "assignee", 
+        "pic": "assignee", "project": "project", "issue type": "issuetype",
+        "security level": "security", "resolution": "resolution"
+    }
+    for config_key, val in manual_data.items():
+        val_str_raw = str(val).strip()
+        if not val_str_raw or val_str_raw.lower() in ["nan", "none", "null"]: continue
+        
+        clean_key = config_key.replace("*", "").strip().lower()
+        field_info = field_meta.get(clean_key)
+        target_id = system_map.get(clean_key) or (field_info["id"] if field_info else None)
+        
+        if not target_id: continue
+        
+        field_type = field_info["type"] if field_info else "string"
+        if target_id in ["summary", "description"]: fields_payload[target_id] = str(val)
+        elif target_id in ["priority", "security", "resolution", "issuetype"]: fields_payload[target_id] = {"name": str(val)}
+        elif target_id == "assignee": fields_payload[target_id] = {"name": str(val)}
+        elif target_id == "project":
+            val_str = str(val)
+            project_key = val_str.split("(")[1].split(")")[0] if "(" in val_str else val_str
+            fields_payload["project"] = {"key": project_key}
+        elif target_id == "labels": fields_payload[target_id] = [l.strip() for l in str(val).replace(",", " ").split() if l.strip()]
+        elif field_type == "number":
+            try: fields_payload[target_id] = float(str(val).replace(',', '').strip())
+            except: pass
+        elif field_type == "option": fields_payload[target_id] = {"value": str(val)}
+        elif field_type == "array": fields_payload[target_id] = [str(val)]
+        elif field_type == "user": fields_payload[target_id] = {"name": str(val)}
+        else: fields_payload[target_id] = str(val)
+    return fields_payload
+
+def create_jira_issue(manual_data: dict):
+    field_meta = get_jira_field_metadata()
+    fields = build_jira_payload(manual_data, field_meta)
+    if "project" not in fields: fields["project"] = {"key": "EMT"}
+    if "issuetype" not in fields: fields["issuetype"] = {"name": "Test Item"}
+    resp = jira_session.post(f"{JIRA_URL}/rest/api/2/issue", json={"fields": fields}, verify=False, timeout=30)
+    if resp.status_code == 201: return resp.json()
+    raise Exception(f"❌ Lỗi tạo Jira: {resp.status_code} - {resp.text}")
+
+def update_jira_issue(issue_key: str, manual_data: dict):
+    field_meta = get_jira_field_metadata()
+    payload = {"fields": build_jira_payload(manual_data, field_meta)}
+    resp = jira_session.put(f"{JIRA_URL}/rest/api/2/issue/{issue_key}", json=payload, verify=False, timeout=30)
+    if resp.status_code == 204: return True
+    raise Exception(f"❌ Lỗi cập nhật Jira: {resp.status_code} - {resp.text}")
+
+def delete_jira_issue(issue_key: str):
+    resp = jira_session.delete(f"{JIRA_URL}/rest/api/2/issue/{issue_key}", verify=False, timeout=30)
+    if resp.status_code == 204: return True
+    raise Exception(f"❌ Lỗi xóa Jira: {resp.status_code} - {resp.text}")
+
+def process_jira_with_ai(jira_issues: list, columns: list):
+    try:
+        dept_file_path = r"d:\Vinfast\create_testitem\mục\Source of Issue.txt"
+        valid_departments = []
+        if os.path.exists(dept_file_path):
+            with open(dept_file_path, "r", encoding="utf-8") as f:
+                valid_departments = [line.strip() for line in f.readlines() if line.strip() and line.strip() != "None"]
+
+        prompt = f"""
+        Bạn là chuyên gia phân tích dữ liệu kiểm thử. Nhiệm vụ của bạn là quét phần 'Description' của Jira Issues để trích xuất các dòng Test Item hoặc Bug Fix quan trọng.
+        QUY TẮC LỌC DỮ LIỆU:
+        - Nhận diện các dòng mô tả Test Item thường kết thúc bằng mã Jira (LIMO-20957, CCB-22466...).
+        - Điền thông tin vào các cột: {columns}.
+        - Cột 'Department': Chọn từ: {valid_departments}.
+        - Trả về JSON list.
+        DỮ LIỆU JIRA: {json.dumps(jira_issues, ensure_ascii=False)}
+        """
+        response = model.generate_content(prompt)
+        text = response.text.strip()
+        if "```json" in text: text = text.split("```json")[1].split("```")[0].strip()
+        return json.loads(text)
+    except: return []
 
 # ====================== HÀM LẤY DATA TỪ JIRA ======================
 def fetch_jira_issues(jql: str, max_results: int = 500) -> pd.DataFrame:
@@ -140,28 +306,19 @@ def test_jira_connection() -> bool:
 st.sidebar.header("⚙️ Cấu hình")
 
 menu = st.sidebar.selectbox("🚀 Chọn chức năng", ["So sánh tương đồng", "Tạo Test Item"])
-st.sidebar.markdown("---")
 
-# -- Jira section --
-st.sidebar.markdown("### 🔵 MASTER LIST (từ Jira)")
-
-# JQL mặc định: lấy toàn bộ issues của project
-default_jql = f'project = "{JIRA_PROJECT}" ORDER BY created DESC'
-jql_input = st.sidebar.text_area(
-    "JQL Query",
-    value=default_jql,
-    height=80,
-    help='Ví dụ: project = "VF6" AND issuetype = "Test" ORDER BY created DESC'
-)
-
-# Nút test kết nối
-if st.sidebar.button("🔌 Test kết nối Jira"):
-    if test_jira_connection():
-        st.sidebar.success("✅ Kết nối Jira thành công!")
-    else:
-        st.sidebar.error("❌ Không kết nối được. Kiểm tra URL/Token trong .env")
+jql_input = f'project = "{JIRA_PROJECT}" ORDER BY created DESC'
 
 st.sidebar.markdown("---")
+
+if menu == "Tạo Test Item":
+    st.sidebar.markdown("🔍 **Công cụ tìm Field ID**")
+    if st.sidebar.button("📋 Liệt kê tất cả Jira Fields"):
+        fields_list = get_jira_all_fields()
+        if fields_list:
+            st.sidebar.write("ID hỗ trợ cấu hình:")
+            st.sidebar.dataframe(pd.DataFrame(fields_list), height=200)
+    st.sidebar.markdown("---")
 
 if menu == "So sánh tương đồng":
     # -- Excel section --
@@ -176,7 +333,9 @@ if menu == "So sánh tương đồng":
     threshold = st.sidebar.slider("Ngưỡng tương đồng (%)", min_value=40, max_value=90, value=50, step=5)
 
 # ====================== MAIN BUTTON ======================
-run_btn = st.sidebar.button(f"🚀 Chạy {menu}", type="primary")
+run_btn = False
+if menu == "So sánh tương đồng":
+    run_btn = st.sidebar.button(f"🚀 Chạy {menu}", type="primary")
 
 # ====================== MAIN LOGIC ======================
 if run_btn and menu == "So sánh tương đồng":
@@ -343,105 +502,148 @@ Chỉ trả về các cặp >= {threshold}%"""
                 st.error(f"❌ Lỗi phân tích: {str(e)}")
                 st.code(str(e))
 
-elif run_btn and menu == "Tạo Test Item":
-    if not JIRA_URL or not JIRA_TOKEN:
-        st.error("❌ Chưa cấu hình Jira trong file .env")
-    else:
-        with st.spinner("⏳ Đang lấy dữ liệu từ Jira..."):
-            try:
-                # 1. Fetch data from Jira
-                source_df = fetch_jira_issues(jql_input, max_results=100)
-                
-                if source_df.empty:
-                    st.warning("⚠️ Không tìm thấy issue nào để tạo test item.")
-                    st.stop()
-                
-                st.info(f"✅ Đã lấy {len(source_df)} issues từ Jira. Đang tiến hành tạo Test Items...")
+elif menu == "Tạo Test Item":
+    tab_extract, tab_update, tab_manual, tab_delete = st.tabs(["🔍 Trích xuất từ Jira", "🔧 Cập nhật Test Item", "📝 Tạo thủ công (muc.txt)", "🗑️ Xóa Test Item"])
 
-                # 2. AI Generation
-                # Chuẩn bị dữ liệu rút gọn để gửi AI
-                jira_data = source_df[['Key', 'Summary', 'Description']].to_dict(orient='records')
-                
-                prompt = f"""Bạn là một Test Engineer chuyên nghiệp. 
-Dựa trên danh sách các Jira Issues dưới đây, hãy tạo ra các Test Items chi tiết.
-Mỗi Jira Issue có thể tạo ra một hoặc nhiều Test Items.
+    with tab_extract:
+        st.markdown("Dán đường link Jira để lấy thông tin và định dạng thành bảng.")
+        jira_input = st.text_area("Jira Issue Links hoặc Keys", placeholder="VFM-591822", height=150)
+        include_subtasks = st.checkbox("Tự động lấy Sub-tasks", value=True)
 
-DỮ LIỆU ĐẦU VÀO:
-{json.dumps(jira_data, ensure_ascii=False)[:15000]}
+        if st.button("🚀 Trích xuất dữ liệu", type="primary"):
+            input_keys = extract_issue_keys(jira_input)
+            if not input_keys: st.error("❌ Không tìm thấy mã Issue nào hợp lệ.")
+            else:
+                jira_data_to_ai = []
+                processed_keys = set()
+                headers = get_template_headers()
+                with st.spinner(f"⏳ Đang xử lý {len(input_keys)} Issue..."):
+                    try:
+                        for key in input_keys:
+                            if key in processed_keys: continue
+                            main_issue = fetch_single_jira_issue(key)
+                            issues_to_process = [main_issue]
+                            if include_subtasks:
+                                for stak in main_issue.get("fields", {}).get("subtasks", []):
+                                    issues_to_process.append(fetch_single_jira_issue(stak['key']))
+                            for iss in issues_to_process:
+                                if iss.get("key") not in processed_keys:
+                                    jira_data_to_ai.append({"key": iss.get("key"), "summary": iss.get("fields", {}).get("summary", ""), "description": iss.get("fields", {}).get("description", "")})
+                                    processed_keys.add(iss.get("key"))
+                        final_results = process_jira_with_ai(jira_data_to_ai, headers)
+                        st.session_state.extracted_df = pd.DataFrame(final_results)
+                        st.session_state.orig_keys_count = len(input_keys)
+                    except Exception as e: st.error(str(e))
 
-YÊU CẦU ĐẦU RA (Chỉ trả về JSON thuần):
-[
-  {{
-    "jira_key": "Mã issue",
-    "test_item_name": "Tên Test Item ngắn gọn, rõ ràng",
-    "pre_condition": "Điều kiện tiên quyết",
-    "steps": ["Bước 1...", "Bước 2..."],
-    "expected_result": "Kết quả mong đợi",
-    "priority": "High/Medium/Low"
-  }}
-]"""
+        if "extracted_df" in st.session_state:
+            output_df = st.data_editor(st.session_state.extracted_df, use_container_width=True, num_rows="dynamic")
+            col_web, col_local = st.columns(2)
+            with col_web:
+                buffer = io.BytesIO()
+                output_df.to_excel(buffer, index=False)
+                st.download_button("📥 Tải file Excel", buffer.getvalue(), "jira_data.xlsx", use_container_width=True)
+            with col_local:
+                if st.button("💾 Cập nhật Data_train.xlsx", type="primary", use_container_width=True):
+                    try:
+                        old_df = pd.read_excel(TRAIN_DATA_PATH) if os.path.exists(TRAIN_DATA_PATH) else pd.DataFrame()
+                        pd.concat([old_df, output_df], ignore_index=True).to_excel(TRAIN_DATA_PATH, index=False)
+                        st.success("✅ Đã lưu thành công!")
+                    except: st.error("❌ Lỗi: Hãy đóng file Data_train.xlsx trước.")
 
-                response = model.generate_content(prompt)
-                text = response.text.strip()
+    with tab_update:
+        update_mode = st.radio("Chế độ cập nhật:", ["Cập nhật 1 item", "Cập nhật hàng loạt (Bulk Update)"], horizontal=True)
+        if update_mode == "Cập nhật 1 item":
+            col_in, col_btn = st.columns([4, 1])
+            update_input = col_in.text_input("Mã hoặc Link Issue Jira", placeholder="EMT-123")
+            if col_btn.button("🔍 Load Thông tin", use_container_width=True) and update_input:
+                keys = extract_issue_keys(update_input)
+                if keys:
+                    try: st.session_state.u_data = fetch_single_jira_issue(keys[0]); st.session_state.u_key = keys[0]
+                    except Exception as e: st.error(str(e))
+            if "u_data" in st.session_state:
+                with st.form("u_form"):
+                    u_manual = {}; cols = st.columns(2); f = st.session_state.u_data.get("fields", {})
+                    for i, (k, v) in enumerate(MUC_CONFIG.items()):
+                        clean = k.replace("*","").lower(); cur = f.get(clean, "") if clean in ["summary","description"] else ""
+                        if isinstance(v, list): u_manual[k] = cols[i%2].selectbox(k, v, index=v.index(cur) if cur in v else 0)
+                        elif v == "DATE_TYPE": u_manual[k] = cols[i%2].date_input(k).strftime("%Y-%m-%d")
+                        else: u_manual[k] = cols[i%2].text_input(k, cur)
+                    if st.form_submit_button("🚀 Cập nhật Jira", type="primary"):
+                        try: update_jira_issue(st.session_state.u_key, u_manual); st.success("✅ Thành công!")
+                        except Exception as e: st.error(str(e))
+        else:
+            u_file = st.file_uploader("Chọn file Excel để cập nhật", type=["xlsx"])
+            if u_file:
+                df_up = pd.read_excel(u_file)
+                k_col = next((c for c in df_up.columns if str(c).lower() in ['key', 'issue key']), None)
+                if k_col:
+                    df_up = st.data_editor(df_up, use_container_width=True)
+                    if st.button("🚀 Bắt đầu cập nhật hàng loạt", type="primary"):
+                        prog = st.progress(0); rows = df_up.to_dict('records')
+                        for i, r in enumerate(rows):
+                            key = extract_issue_keys(str(r.get(k_col,"")))[0]
+                            try: update_jira_issue(key, r)
+                            except: pass
+                            prog.progress((i+1)/len(rows))
+                        st.success("✅ Hoàn tất!")
 
-                # Parse JSON
-                if "```json" in text:
-                    text = text.split("```json")[1].split("```")[0].strip()
-                elif "```" in text:
-                    text = text.split("```")[1].strip()
+    with tab_manual:
+        manual_option = st.radio("Chọn hình thức tạo:", ["Tạo 1 item thủ công", "Tạo nhiều item (Import file)"], horizontal=True)
+        if manual_option == "Tạo 1 item thủ công":
+            with st.form("m_form"):
+                m_data = {}; cols = st.columns(2)
+                for i, (k, v) in enumerate(MUC_CONFIG.items()):
+                    if isinstance(v, list): m_data[k] = cols[i%2].selectbox(k, v)
+                    elif v == "DATE_TYPE": m_data[k] = cols[i%2].date_input(k).strftime("%Y-%m-%d")
+                    else: m_data[k] = cols[i%2].text_input(k)
+                if st.form_submit_button("🔨 Tạo Issue", type="primary"):
+                    try: res = create_jira_issue(m_data); st.success(f"✅ Đã tạo: {res['key']}")
+                    except Exception as e: st.error(str(e))
+        else:
+            bulk_f = st.file_uploader("Upload file dữ liệu (JSON/Excel)", type=["json", "xlsx"])
+            if bulk_f:
+                df_b = pd.read_excel(bulk_f) if bulk_f.name.endswith('xlsx') else pd.DataFrame(json.load(bulk_f))
+                # Logic chuẩn hóa dữ liệu từ MUC_CONFIG (như bên testitem.py)
+                mandatory = [k for k in MUC_CONFIG.keys() if "*" in k]
+                validated = []
+                for idx, row in df_b.iterrows():
+                    row_d = {str(k).strip(): v for k, v in row.to_dict().items()}
+                    clean_row = {}
+                    for ck, cv in MUC_CONFIG.items():
+                        val = row_d.get(ck) or row_d.get(ck.replace("*",""))
+                        if (val is None or pd.isna(val)) and isinstance(cv, str) and cv not in ["","DATE_TYPE"]: val = cv
+                        clean_row[ck] = val if not pd.isna(val) else ""
+                    validated.append(clean_row)
+                final_df = st.data_editor(pd.DataFrame(validated), use_container_width=True)
+                if st.button("🚀 Bắt đầu tạo Issue hàng loạt", type="primary"):
+                    prog = st.progress(0); status = st.empty(); results = []
+                    rows = final_df.to_dict('records')
+                    for i, r in enumerate(rows):
+                        sum_val = r.get("Summary*") or r.get("Summary") or ""
+                        status.text(f"⏳ Đang tạo: {sum_val}")
+                        try:
+                            res = create_jira_issue(r)
+                            results.append({"STT": i+1, "Item": sum_val, "Link": f"{JIRA_URL}/browse/{res['key']}"})
+                        except Exception as e:
+                            results.append({"STT": i+1, "Item": sum_val, "Link": f"Lỗi: {str(e)}"})
+                        prog.progress((i+1)/len(rows))
+                    st.dataframe(pd.DataFrame(results), use_container_width=True)
 
-                generated_items = json.loads(text)
-                
-                if generated_items:
-                    gen_df = pd.DataFrame(generated_items)
-                    
-                    # Chỉnh sửa hiển thị Steps từ list sang string để đẹp hơn trong dataframe
-                    display_df = gen_df.copy()
-                    display_df['steps'] = display_df['steps'].apply(lambda x: "\n".join(x) if isinstance(x, list) else x)
-
-                    st.markdown("### 📋 Danh sách Test Items được tạo tự động")
-                    
-                    # Hiển thị Metrics
-                    c1, c2 = st.columns(2)
-                    c1.metric("Số Issue gốc", len(source_df))
-                    c2.metric("Số Test Item tạo ra", len(gen_df))
-
-                    st.dataframe(display_df, use_container_width=True)
-
-                    # Download
-                    csv = gen_df.to_csv(index=False).encode('utf-8')
-                    st.download_button(
-                        label="📥 Tải Test Items (CSV)",
-                        data=csv,
-                        file_name=f"test_items_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
-                        mime="text/csv"
-                    )
-                else:
-                    st.warning("🤖 AI không thể tạo ra test item nào từ dữ liệu này.")
-
-            except Exception as e:
-                st.error(f"❌ Lỗi khi tạo Test Item: {str(e)}")
+    with tab_delete:
+        st.markdown("### 🗑️ Xóa Test Item")
+        d_input = st.text_area("Mã hoặc Link Issue cần xóa", height=150)
+        confirm = st.checkbox("Tôi xác nhận muốn xóa vĩnh viễn")
+        if st.button("🔥 Thực hiện xóa", type="primary", disabled=not confirm):
+            keys = extract_issue_keys(d_input)
+            if not keys: st.error("❌ Không tìm thấy mã Issue.")
+            else:
+                prog = st.progress(0)
+                for i, k in enumerate(keys):
+                    try: delete_jira_issue(k)
+                    except: pass
+                    prog.progress((i+1)/len(keys))
+                st.success("✅ Đã hoàn thành lệnh xóa!")
 
 else:
     if menu == "So sánh tương đồng":
-        st.info("👈 Cấu hình JQL, upload file Excel rồi nhấn **Chạy Phân Tích**")
-    else:
-        st.info("👈 Nhập JQL để lấy Requirement/User Story từ Jira và nhấn **Chạy Tạo Test Item**")
-    
-    # Hiển thị hướng dẫn JQL
-    with st.expander("📖 Ví dụ JQL thường dùng"):
-        st.code("""
--- Toàn bộ project
-project = "VF6" ORDER BY created DESC
-
--- Chỉ lấy issue type Test
-project = "VF6" AND issuetype = "Test" ORDER BY created DESC
-
--- Lọc theo label hoặc component
-project = "VF6" AND labels = "test-plan" ORDER BY created DESC
-
--- Chỉ lấy issues đang Active
-project = "VF6" AND status != "Done" ORDER BY created DESC
-        """, language="sql")
-
-st.caption("Powered by Jira Server API + Gemini 2.5 Flash + Streamlit")
+        st.info("👈 Upload file Excel rồi nhấn **Chạy Phân Tích**")

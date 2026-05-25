@@ -1,5 +1,0 @@
-Hardware
-Software
-Integration
-Specification
-Manufacturing Operational Process
