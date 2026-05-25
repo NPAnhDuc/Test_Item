@@ -76,9 +76,9 @@ def create_jira_session():
 jira_session = create_jira_session()
 
 # ====================== PATH CONFIG ======================
-TEMPLATE_PATH = r"D:\Vinfast\create_testitem\Test_Data_Structure_V3.xlsx"
-TRAIN_DATA_PATH = r"D:\Vinfast\create_testitem\Data_train.xlsx"
-MUC_TXT_PATH = r"D:\Vinfast\create_testitem\test\muc.txt"
+TEMPLATE_PATH = r"D:\Vinfast\create_testitem\Data\Test_Data_Structure_V3.xlsx"
+TRAIN_DATA_PATH = r"D:\Vinfast\create_testitem\Data\Data_train.xlsx"
+MUC_TXT_PATH = r"D:\Vinfast\create_testitem\Data\test\muc.txt"
 
 # ====================== HÀM HỖ TRỢ (Từ testitem.py) ======================
 def parse_muc_config(file_path):
@@ -204,7 +204,7 @@ def delete_jira_issue(issue_key: str):
 
 def process_jira_with_ai(jira_issues: list, columns: list):
     try:
-        dept_file_path = r"d:\Vinfast\create_testitem\mục\Source of Issue.txt"
+        dept_file_path = r"D:\Vinfast\create_testitem\Data\mục\Source of Issue.txt"
         valid_departments = []
         if os.path.exists(dept_file_path):
             with open(dept_file_path, "r", encoding="utf-8") as f:
