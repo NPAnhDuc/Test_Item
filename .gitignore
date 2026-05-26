@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.streamlit/
+*.xlsx
+*.xls
+venv/
+node_modules/
+.DS_Store

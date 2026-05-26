@@ -1,0 +1,40 @@
+All
+EBUS
+EBUS_10M
+EBUS_12M
+EBUS_6M
+EBUS_8M
+LIMO7
+MGREEN
+MinioGreen
+MiniVan
+VF WILD
+VF3
+VF5
+VF5 New
+VF6
+VF6 New
+VF7
+VF8NP
+VF8
+VF8 MY26
+VF8 TEST
+VF9
+VFe34
+VF9NPHolded
+VF9NP
+VF6NEW
+Lac Hong 800 New Platform
+Lac Hong 900 New Platform
+Express
+EBUS_12M_COACH
+POC1
+POC2
+LH800S
+LH900S
+VF5 New Platform
+VF Victory
+Xpress Truck/Store
+Xpress Tour
+Xpress Van
+VF9 NP

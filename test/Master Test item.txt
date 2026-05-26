@@ -1,0 +1,167 @@
+Exterior Lighting System
+
+Side Mirror System
+
+Power Window System
+
+Bonnet & TailGate System
+
+Wiper and Washer System
+
+Vehicle Horn
+
+Seats
+
+Steering Wheel Adjusment & Heating
+
+Panoramic Sunroof
+
+Interior Lightings
+
+Power Outlet
+
+Convenience
+
+Cabin Thermal
+
+Tire Pressure Monitoring System
+
+Child Presence Detection
+
+Vehicle Door Locking & KeyFob features
+
+Anti-Theft System
+
+Immobilizer and Passive Entry/Passive Start
+
+Crash Handling & Airbag Deployment
+
+Safety Belt and Reminder System
+
+Emergency Call
+
+Acoustic Vehicle Alert System (AVAS)
+
+Alcohol Interlock Systems
+
+Setting & Control
+
+Driving Information
+
+Support Service & Guideline
+
+Onscreen Keyboard
+
+Home Screen Application
+
+Engineer App
+
+Sound System
+
+Connectivity Management
+
+Charging Management
+
+Basic User Profiles
+
+Advanced User Profiles
+
+User Profiles & Permission
+
+Multimedia
+
+Media Playback Control
+
+Smartphone Mirroring
+
+Basic Navigation
+
+Advanced Navigation
+
+Game
+
+Utilities
+
+OTA Update
+
+VOICE ASSISTANT (VA)
+
+COMPANION APP (C-APP)
+
+POWER
+
+DRIVING
+
+Vehicle Special Modes
+
+Vehicle Power Mode
+
+Towing Assist
+
+HV System Management
+
+Braking System
+
+Steering System
+
+Remote Control Vehicle
+
+Driving Assistance
+
+Engine Compartment Thermal
+
+LV System Management
+
+Parking Assistance
+
+Regenerative Management
+
+Infotainment in general
+
+Car Service & Maintenance from C-APP
+
+Cooling & Heating System
+
+Acceleration Control
+
+Multimedia;Online Media;Audio Streaming (Audio Book; Podcast; Online Radio;...)
+
+Car Service & Maintenance from C-APP;Schedule Car Maintenance; Inspection and Repair at The Workshop;...
+
+Account Setting & Paring
+
+Emergency System for Armored Vehicle
+
+Intercom
+
+Navigation Functions on C-APP
+
+Gear Management
+
+Battery Charge & Scheduling
+
+Vehicle Suspension
+
+Drive Modes
+
+Games
+
+Partition window & Curtain
+
+Battery Thermal
+
+Motor Thermal
+
+Basic Navigation;Display & Search for POI (by name; category);...
+
+Navigation Functions on C-APP;EV Routing;...
+
+Multimedia;Online Media;Video Streaming (Movie; TV;...)
+
+Advanced Navigation;Find parking area (based on distances; available slots; prices);...
+
+VOICE ASSISTANT (VA);Information inquiries & advanced usecases with VA;Basic Q&A with VA...
+
+VOICE ASSISTANT (VA);Information inquiries & advanced usecases with VA;Advanced Q&A with VA...
+
+Navigation Functions on C-APP;Search Location on Map; Guide and Plan the Journey for User;...

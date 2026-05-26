@@ -1,0 +1,184 @@
+ACC - Adaptive Cruise Control
+ADAS
+ADAS - Sanity Test
+ADAS - Smoke Test
+ADAS - Static Test
+ADAS Pre-homologation
+AHB - Auto high beam
+ASEAN Pre-NCAP
+ASU_Electronic Air Suspension
+Automation on Car
+AVAS
+Basic Charging
+Basic Checks Testing
+Battery Charging
+Battery Management System
+Body
+Body & Infortainment Dynamic test
+Braking
+BSD - Blind Spot Detection
+CAN testing
+CCB
+Charge for smart devices
+Charging conformance (IEC 61518/ISO 15118/DIN 70121)
+Charging Management
+Chassis
+Commission Sequence
+Connection
+Connectivity Function
+Creep mode
+Cruise Control ( Base only)
+Cybersecurity
+D to N
+D&C
+Diagnostic
+Diagnostic EBUS 8M
+Diagnostic LIMO Green
+Diagnostic Minio Green
+Diagnostic VF3
+Diagnostic VF5/e34
+Diagnostic VF6/7
+Diagnostic VF8/9
+Diagnostic VF9 LH
+DOW - Door Open Warning
+Driving Control
+DTC
+DTC analysis
+DTC Snapshot
+Dynamic Test
+ECE R100.3
+EDS (Harness)
+EE Flying Doctor
+EE Performance
+EE system Dynamic test
+EKS
+Electric Adjust Steering Column (EASC)
+Electric Parking Brake (EPB)
+Electronic Park Brake
+EMI_EMC
+Energy Management Dynamic Test
+Energy Management Static test
+EOL
+EOL Testing
+EPS_Electronic steering power system
+ePT
+ePWT Additional
+ESC_Electronic Stability Control
+Ethernet Validation
+EU
+Euro NCAP
+EVSESimulate
+Extended setting
+Exterior
+Factory Test Road
+Failure Reaction Validation (reaction of DTC list)
+Flashing
+Flashing & Cybersecurity
+Flashing EBUS 8M
+Flashing LIMO Green
+Flashing Minio Green
+Flashing VF3
+Flashing VF5/e34
+Flashing VF6/7
+Flashing VF8/9
+Flashing VF9 LH
+FMEA - MSR
+FMVSS 305
+Focusing items
+FOTA
+FPA - Front Park Assist
+FRS Vehicle Testing Flashing
+Full testing
+FUSA
+FUSA Validation Test - ADAS
+FUSA Validation Test - Non ADAS
+FUSA Validation Test - Non ADAS (EE1.0)
+FUSA Validation Test - Non ADAS (EE2.0)
+FUSA Vehicle Integration Test - ADAS
+FUSA Vehicle Integration Test - ADAS (EE1.0)
+FUSA Vehicle Integration Test - Non ADAS (EE2.0)
+Gear Box
+Gear Management
+General Electric
+High priority TCs_FIP testing
+HMI testing
+Homologation/NCAP
+HV Charging
+HV Safety
+HV Safety Functional
+HV System Coordination
+HV Testing
+HVAC Test
+HWP - Highway Pilot
+In-region Dynamic test
+In-Region EE Validation Test domain
+Infotainment
+Infotainment & Smart feature
+Interior
+Interior & Convenience
+IOP
+ISA - Intelligent speed assistance
+Lateral features Fleet test
+Lateral features verification
+LDW - Lane Departure Warning
+Light
+LIN testing
+LKA - Lane Keep Assist
+Longitudinal feature verification
+Longitudinal features Fleet test
+LV Energy Management
+LV Power Management
+LV Testing
+LVBattery Charging
+MHU Checklist
+Motor Control and Torque Management
+Network & Diagnostic
+Open Test Road
+Operation Function
+Other Chassis
+Parking features Fleet test
+Parking features verification
+Performance testing
+PnC
+Power Control
+Powertrain
+RCTA - Rear Cross Traffic Alert
+Regenerative Braking
+RPA - Rear Park Assist
+Safety & Security
+Scan Network & Secure on TMS
+Secure CAN testing
+Simmulate messege Secure CAN
+Sleep mode
+Smart key
+Software update
+Sound Function
+Special charging test
+Speed Limiter ( Base only)
+Startup and Shutdown of HV System
+Static Test
+Steering
+Steering system
+SVM and RVC - Surround (Rear) View Monitor
+System EE - FOTA
+System EE - SOTA
+Thermal Management
+Thermal Management Dynamic Test
+Thermal Management Static test
+Thermal ManagementLV Power Management
+Ticket verification
+Tire Pressure Monitoring System (TPMS)
+TPMS
+Trợ lý ảo (Virtual Assistant)
+TSR - Traffic Sign Recognition
+US
+US Pre-NCAP
+Vehicle and High Voltage Safety
+Vehicle Application
+Vehicle HMI
+Vehicle Speed Calculation
+Vehicle speed indication
+VOC_SIL/ Market Issue verified
+Water Leak Test
+Window control
+Auto remote Diagnostic

@@ -1,0 +1,65 @@
+System EE - FOTA & SOTA
+System EE - Body
+System EE - Infotainment
+FRS Vehicle Testing ePWT
+FRS Vehicle Testing Chassis
+FRS Vehicle Testing Diagnostic
+FRS Vehicle Testing Network
+FRS Vehicle Testing Flashing
+FVT EM_TM
+FVT General Electric
+FVT Others
+EE Pre-homologation Testing
+Network
+Flashing
+Diagnostic
+Failure Reaction Validation (reaction of DTC list)
+HV Safety
+DFMEA Validation
+FUSA Vehicle Integration Test
+FUSA Validation Test
+ePWT
+In-Region EE Validation Test Category
+LV Testing
+HV Testing
+Basic Checks
+EOL
+Infotainment
+Body
+Network & Diagnostic
+Flashing & Cybersecurity
+DTC
+FUSA
+Automation on Car
+FOTA
+ePT
+ADAS - Static Test
+ADAS - Smoke Test
+ADAS - Sanity Test
+Lateral features verification
+Longitudinal feature verification
+Parking features verification
+Lateral features Fleet test
+Longitudinal features Fleet test
+Parking features Fleet test
+EE system Dynamic test
+Body & Infortainment Dynamic test
+In-region Dynamic test
+ADAS Pre-NCAP
+ADAS Pre-homologation
+EE Flying Doctor
+Pre-integration check
+Chassis
+Charging
+EE Dynamic
+CCB Validation
+Software
+ADAS
+Hardware
+Full testing
+High priority TCs_FIP testing
+Ticket verification
+MHU Checklist
+Homologation/NCAP
+HMI testing
+Performance testing

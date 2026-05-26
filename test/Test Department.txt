@@ -1,0 +1,19 @@
+ADAS Features Validation
+ADAS Integration Validation
+ADAS Open Road Test
+ADAS Pre - Homo & Pre-NCAP
+Automation Test
+EE Commissioning
+EE Integration Validation
+EE System - Failure Reaction & HV Safety Validation
+EE System - Network/ Diagnostic & Flashing Validation
+EE Vehicle Validation
+FUSA Integration testing & Validation
+In-Region EE Validation
+System EE - Info Body FOTA Validation
+System EE - Safety & Network Validation
+EE System - FOTA Validation
+EE System- Info Body Validation
+CTF
+EE System - Charging Validation
+EE System - ePT/CHS/Dynamic Open Road Test
