@@ -27,19 +27,69 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
     html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    .main { background-color: #f1f5f9; }
-    .main-header { font-size: 30px; font-weight: 700; color: #0f172a; margin-bottom: 8px; letter-spacing: -1px; }
-    .sub-header { font-size: 15px; color: #475569; margin-bottom: 32px; }
-    .stButton>button { width: 100%; height: 48px; font-size: 16px; font-weight: 600; background: #0369a1; color: white; border: none; border-radius: 6px; transition: all 0.3s ease; }
-    .stButton>button:hover { background: #075985; box-shadow: 0 4px 10px rgba(3, 105, 161, 0.3); }
-    .metric-card { background: white; padding: 18px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-left: 5px solid #0369a1; }
-    .metric-num { font-size: 26px; font-weight: 700; color: #0f172a; margin: 0; }
-    .metric-label { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
+    .stApp { background-color: #f1f5f9; color: #1e293b; }
+    .main-header { 
+        font-size: 32px; font-weight: 800; 
+        background: linear-gradient(90deg, #1e40af, #3b82f6, #6366f1);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        margin-bottom: 8px; letter-spacing: -1.5px; 
+    }
+    .sub-header { font-size: 15px; color: #475569; margin-bottom: 32px; font-weight: 500; }
+    .stButton>button { 
+        width: 100%; border-radius: 10px; font-weight: 700; height: 48px; 
+        background: linear-gradient(90deg, #2563eb, #3b82f6); color: white; border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    }
+    .stButton>button:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); color: white; }
+    .metric-card { 
+        background: white; padding: 22px; border-radius: 16px; text-align: left; 
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border-left: 5px solid #3b82f6;
+        border-right: 1px solid #e2e8f0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+        transition: all 0.2s;
+    }
+    .metric-card:hover { transform: translateY(-3px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.1); }
+    .metric-num { font-size: 32px; font-weight: 800; color: #0f172a; line-height: 1; }
+    .metric-label { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+    .stTabs [data-baseweb="tab-list"] { background-color: #f1f5f9; padding: 6px; border-radius: 12px; }
+    .stTabs [data-baseweb="tab"] { border-radius: 8px; color: #475569; font-weight: 600; }
+    .stTabs [aria-selected="true"] { background-color: white !important; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: #2563eb !important; }
     [data-testid="stDataFrame"] { background-color: white; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; }
-    [data-testid="stSidebar"] { background-color: #0f172a; }
-    [data-testid="stSidebar"] .stMarkdown p, [data-testid="stSidebar"] h2 { color: #f1f5f9 !important; }
-    .stAlert { border-radius: 8px; border: none; }
-    .jira-badge { background: #0052cc; color: white; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    /* Sửa màu chữ Sidebar */
+    [data-testid="stSidebar"] { background-color: #0f172a; border-right: 1px solid #1e293b; }
+    [data-testid="stSidebar"] label, [data-testid="stSidebar"] .stMarkdown p,
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 { 
+        color: #f8fafc !important; 
+    }
+    /* Tùy chỉnh ô kéo thả file (Dropzone) trong Sidebar */
+    [data-testid="stSidebar"] section[data-testid="stFileUploadDropzone"] {
+        background-color: #dbeafe !important; /* Màu xanh nhạt */
+        border: 2px dashed #2563eb !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzoneInstructions"] div,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzoneInstructions"] span,
+    [data-testid="stSidebar"] [data-testid="stFileUploadDropzoneInstructions"] small { 
+        color: #000000 !important; /* Chữ màu đen như yêu cầu */
+        font-weight: 600 !important;
+    }
+    /* Làm đẹp các ô nhập liệu (Input Fields) */
+    .stTextInput>div>div>input, .stSelectbox>div>div, .stTextArea>div>div>textarea, .stDateInput>div>div>input {
+        background-color: #e0f2fe !important; /* Xanh nhạt hơn cho Input */
+        color: #0f172a !important; /* Chữ màu xanh đen đậm */
+        border: 1px solid #bfdbfe !important;
+        border-radius: 8px !important;
+        font-weight: 500;
+    }
+    /* Hiệu ứng khi nhấn vào ô nhập liệu */
+    .stTextInput>div>div>input:focus, .stSelectbox>div>div:focus, .stTextArea>div>div>textarea:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+        background-color: #ffffff !important;
+    }
+    .mandatory { color: #f43f5e; font-weight: 700; }
+    .section-header { background: #eff6ff; padding: 10px 16px; border-radius: 8px; color: #1d4ed8; font-weight: 700; font-size: 14px; margin: 15px 0; border-left: 4px solid #3b82f6; }
+    /* Chỉ áp dụng chữ tối cho vùng content chính */
+    .stMain p, .stMain label, .stMain span:not(.metric-label) { color: #334155; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -76,15 +126,16 @@ def create_jira_session():
 jira_session = create_jira_session()
 
 # ====================== PATH CONFIG ======================
-TEMPLATE_PATH = r"D:\Vinfast\create_testitem\Data\Test_Data_Structure_V3.xlsx"
-TRAIN_DATA_PATH = r"D:\Vinfast\create_testitem\Data\Data_train.xlsx"
-MUC_TXT_PATH = r"D:\Vinfast\create_testitem\Data\test\muc.txt"
+TEMPLATE_PATH = r"d:\Vinfast\create_testitem\Test_Data_Structure_V3.xlsx"
+TRAIN_DATA_PATH = r"d:\Vinfast\create_testitem\Data_train.xlsx"
+MUC_TXT_PATH = r"d:\Vinfast\create_testitem\test\muc.txt"
 
 # ====================== HÀM HỖ TRỢ (Từ testitem.py) ======================
 def parse_muc_config(file_path):
     """Đọc file muc.txt và chuyển thành dictionary các options."""
     config = {}
-    if not os.path.exists(file_path): return config
+    if not os.path.exists(file_path):
+        return config
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             content = f.read()
@@ -92,10 +143,14 @@ def parse_muc_config(file_path):
         for key, value in matches:
             key = key.strip()
             lines = [l.strip() for l in value.split('\n') if l.strip()]
-            if not lines: config[key] = ""
-            elif len(lines) == 1 and "Date" not in lines[0]: config[key] = lines[0]
-            elif "Date" in lines[0]: config[key] = "DATE_TYPE"
-            else: config[key] = lines
+            if not lines:
+                config[key] = ""
+            elif len(lines) == 1 and "Date" not in lines[0]:
+                config[key] = lines[0]
+            elif "Date" in lines[0]:
+                config[key] = "DATE_TYPE"
+            else:
+                config[key] = lines
         return config
     except Exception as e:
         st.error(f"Lỗi đọc file muc.txt: {e}")
@@ -176,10 +231,22 @@ def build_jira_payload(manual_data: dict, field_meta: dict):
             try: fields_payload[target_id] = float(str(val).replace(',', '').strip())
             except: pass
         elif field_type == "option": fields_payload[target_id] = {"value": str(val)}
-        elif field_type == "array": fields_payload[target_id] = [str(val)]
+        elif field_type == "array":
+            if field_info and field_info.get("id", "").startswith("customfield_"):
+                fields_payload[target_id] = [str(val)]
+            else:
+                fields_payload[target_id] = [str(val)]
         elif field_type == "user": fields_payload[target_id] = {"name": str(val)}
         else: fields_payload[target_id] = str(val)
     return fields_payload
+
+def get_metric_card(label, value, color="#3b82f6", bg_gradient=""):
+    bg_style = f"background: {bg_gradient};" if bg_gradient else ""
+    return f"""
+    <div class="metric-card" style="border-left-color: {color}; {bg_style}">
+        <div class="metric-label">{label}</div>
+        <div class="metric-num" style="color: {color}">{value}</div>
+    </div>"""
 
 def create_jira_issue(manual_data: dict):
     field_meta = get_jira_field_metadata()
@@ -204,7 +271,7 @@ def delete_jira_issue(issue_key: str):
 
 def process_jira_with_ai(jira_issues: list, columns: list):
     try:
-        dept_file_path = r"D:\Vinfast\create_testitem\Data\mục\Source of Issue.txt"
+        dept_file_path = r"d:\Vinfast\create_testitem\mục\Source of Issue.txt"
         valid_departments = []
         if os.path.exists(dept_file_path):
             with open(dept_file_path, "r", encoding="utf-8") as f:
@@ -295,8 +362,8 @@ def fetch_jira_issues(jql: str, max_results: int = 500) -> pd.DataFrame:
 def test_jira_connection() -> bool:
     """Ping Jira để kiểm tra kết nối."""
     try:
-        url  = f"{JIRA_URL}/rest/api/2/myself"
-        resp = requests.get(url, headers=JIRA_HEADERS, verify=False, timeout=10)
+        url = f"{JIRA_URL}/rest/api/2/myself"
+        resp = jira_session.get(url, verify=False, timeout=10)
         return resp.status_code == 200
     except Exception:
         return False
@@ -469,19 +536,12 @@ Chỉ trả về các cặp >= {threshold}%"""
 
                     st.markdown("### 📊 Kết quả phân tích")
 
-                    def render_card(label, value, color="#0369a1"):
-                        return f"""
-                        <div class="metric-card" style="border-left-color: {color}">
-                            <div class="metric-label">{label}</div>
-                            <div class="metric-num" style="color: {color}">{value}</div>
-                        </div>"""
-
                     cols = st.columns(5)
-                    cols[0].markdown(render_card("Jira Issues",  len(master_df), "#0052cc"), unsafe_allow_html=True)
-                    cols[1].markdown(render_card("New List",     len(new_df),    "#0369a1"), unsafe_allow_html=True)
-                    cols[2].markdown(render_card("Trùng lặp",   dup,            "#dc2626"), unsafe_allow_html=True)
-                    cols[3].markdown(render_card("Tương đồng",  sim,            "#d97706"), unsafe_allow_html=True)
-                    cols[4].markdown(render_card("Duy nhất",    no_match,       "#059669"), unsafe_allow_html=True)
+                    cols[0].markdown(get_metric_card("Jira Issues", len(master_df), "#2563eb", "linear-gradient(135deg, #eff6ff 0%, #ffffff 100%)"), unsafe_allow_html=True)
+                    cols[1].markdown(get_metric_card("New List",    len(new_df),    "#3b82f6", "linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%)"), unsafe_allow_html=True)
+                    cols[2].markdown(get_metric_card("Trùng lặp",   dup,            "#ef4444", "linear-gradient(135deg, #fef2f2 0%, #ffffff 100%)"), unsafe_allow_html=True)
+                    cols[3].markdown(get_metric_card("Tương đồng",  sim,            "#f59e0b", "linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)"), unsafe_allow_html=True)
+                    cols[4].markdown(get_metric_card("Duy nhất",    no_match,       "#10b981", "linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)"), unsafe_allow_html=True)
 
                     st.write("")
                     st.dataframe(result_df, use_container_width=True, height=500)
@@ -536,6 +596,12 @@ elif menu == "Tạo Test Item":
                     except Exception as e: st.error(str(e))
 
         if "extracted_df" in st.session_state:
+            st.markdown("### 📊 Kết quả trích xuất")
+            c1, c2, c3 = st.columns(3)
+            c1.markdown(get_metric_card("Tổng số dòng", len(st.session_state.extracted_df), "#6366f1", "linear-gradient(135deg, #eef2ff 0%, #ffffff 100%)"), unsafe_allow_html=True)
+            c2.markdown(get_metric_card("Số Issue gốc", st.session_state.orig_keys_count, "#8b5cf6", "linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%)"), unsafe_allow_html=True)
+            c3.markdown(get_metric_card("Trạng thái", "Sẵn sàng ✨", "#10b981", "linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)"), unsafe_allow_html=True)
+
             output_df = st.data_editor(st.session_state.extracted_df, use_container_width=True, num_rows="dynamic")
             col_web, col_local = st.columns(2)
             with col_web:
@@ -562,6 +628,7 @@ elif menu == "Tạo Test Item":
                     except Exception as e: st.error(str(e))
             if "u_data" in st.session_state:
                 with st.form("u_form"):
+                    st.markdown(f"#### Chỉnh sửa Issue: **{st.session_state.u_key}**")
                     u_manual = {}; cols = st.columns(2); f = st.session_state.u_data.get("fields", {})
                     for i, (k, v) in enumerate(MUC_CONFIG.items()):
                         clean = k.replace("*","").lower(); cur = f.get(clean, "") if clean in ["summary","description"] else ""
